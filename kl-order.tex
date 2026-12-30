@@ -1,0 +1,258 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[textwidth=6.14in,textheight=8.65in]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The relative entropy of the spectral sample with respect to the pivotal set},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\title{\Large The relative entropy of the spectral sample\\with respect to the pivotal set}
+\author{Yitzchak Shmalo\thanks{\href{mailto:yitzchak.shmalo@gmail.com}{yitzchak.shmalo@gmail.com}. Research partnership with Axia (BRAG Research Partnership).}\\[3pt]
+{\small Einstein Institute of Mathematics and the Rachel and Selim Benin}\\[-2pt]
+{\small School of Computer Science and Engineering, The Hebrew University of Jerusalem}}
+\date{\small 30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the spectral sample and the pivotal set of a square crossing in critical site percolation on the triangular lattice, each recorded as the set of dyadic squares of side $h$ which it meets in the scaling limit. The relative entropy of the spectral law with respect to the pivotal law is finite, and it equals $h^{-2}\alpha_4(h,1)$ up to a power of $\log(1/h)$, where $\alpha_4$ is the four-arm probability. In particular it is $h^{-3/4+o(1)}$, whereas every R\'enyi divergence of order strictly between zero and one is of order $\log(1/h)$.
+\end{abstract}
+
+\section{Statement}
+Let each site of the triangular lattice of mesh $\eta$ in the unit square $Q$ carry an independent fair sign, $+1$ meaning open, and let $f_\eta=\pm1$ record whether there is an open left to right crossing, with the square crossing approximation of Garban, Pete and Schramm \cite{GPS}. The spectral sample $\cS_\eta$ and the pivotal set $\cP_\eta$ are the random sets of sites with
+\[
+ \Prob(\cS_\eta=T)=\widehat f_\eta(T)^2,\qquad
+ \cP_\eta=\{v:f_\eta(\omega)\ne f_\eta(\omega^v)\},
+\]
+where $\omega^v$ is $\omega$ with the sign at $v$ reversed. Let $\cS$ be the scaling limit of $\cS_\eta$ \cite{GPS}, and let $\cP$ be any subsequential limit of $\cP_\eta$. Both sets avoid any fixed line segment almost surely, and $\cS$ is almost surely nonempty \cite{GPS,AG}.
+
+Fix $h=2^{-k}$. A \emph{cell} is a dyadic square of side $h$ in $Q$, grid lines being assigned by a half-open convention, and $\pi_hX$ is the set of cells which meet $X$. Let $\mu_h$ and $\nu_h$ be the laws of $\pi_h\cS$ and $\pi_h\cP$, and write
+\[
+ D(\mu_h\Vert\nu_h)=\sum_w\mu_h(w)\log\frac{\mu_h(w)}{\nu_h(w)},\qquad
+ m(h)=h^{-2}\alpha_4(h,1).
+\]
+We prove that $D(\mu_h\Vert\nu_h)$ is $m(h)$ up to a power of $\log(1/h)$. Here $\alpha_4(r,R)$ is the probability of four arms of alternating colours across an annulus with radii $r<R$ on a lattice of mesh much smaller than $r$; these probabilities are comparable for all such meshes, and $m(h)$ is understood up to this constant. It is the order of the expected number of cells in $\pi_h\cS$, and $m(h)=h^{-3/4+o(1)}$ \cite{SW}.
+
+Garban, Pete and Schramm asked whether the scaling limits of the two sets differ \cite[\S11, Question~5]{GPS}. In \cite{AG} the two limit laws are proved to be mutually singular and, for $0<s<1$, the R\'enyi divergence of order $s$ of $\mu_h$ from $\nu_h$ is shown to be asymptotic to $\big(\frac{11}{12}+\frac{s}{2(1-s)}\big)\log(1/h)$. For the lattice laws of $\cS_\eta$ and $\cP_\eta$, asymptotic mutual singularity for triangular square crossings was already proved in \cite{YS}, with a logarithmic lower bound for the relative entropy of the pivotal law with respect to the spectral law, both conditioned to be nonempty, while in the other direction the relative entropy is infinite \cite[Section~11.2]{YS}. That concerns the lattice laws and not the pixel laws of the limits. The relative entropy $D(\mu_h\Vert\nu_h)$ of the pixel laws is the order $s=1$, and \cite{AG} asks whether it is finite at fixed $h$ and, if so, whether it grows like a power of $1/h$. In the other direction $D(\nu_h\Vert\mu_h)$ is infinite, because $\cP$ is empty with positive probability.
+
+\begin{theorem}\label{th:kl}
+There are constants $c,C>0$ such that for every small dyadic $h$ and every subsequential limit $\cP$,
+\begin{equation}\label{eq:kl}
+ c\,m(h)\,(\log(1/h))^{-C}\le D(\mu_h\Vert\nu_h)\le C\,m(h).
+\end{equation}
+In particular $D(\mu_h\Vert\nu_h)=h^{-3/4+o(1)}$. Moreover there are sets $\mathcal A_h$ of families of cells with $\mu_h(\mathcal A_h)\ge c$ and $\nu_h(\mathcal A_h)\le\exp\big(-c\,m(h)(\log(1/h))^{-C}\big)$.
+\end{theorem}
+
+In words, the two laws are told apart much more sharply by the relative entropy than by any divergence of smaller order: the cost of mistaking a spectral picture for a pivotal one grows with the number of its pixels.
+
+The upper bound rests on the fact that \emph{every} nonempty family $w$ of cells is the pixel image of a pivotal set, at a probability cost which is exponential only in the number of dyadic squares containing a cell of $w$. For the lower bound one needs an event which is typical for $\cS$ and very unlikely for $\cP$. An occupied pivotal cell seldom has many empty annuli around it, while an occupied spectral cell usually does; this is the estimate of \cite{AG}, and the point used here is that its pivotal side is a local event. Counting such cells in blocks of side $h\,(\log(1/h))^{C}$ gives independent events for percolation, and two levels of blocks turn their polynomially small probabilities into the bound of Theorem~\ref{th:kl}.
+
+\section{Facts used}
+All constants are uniform for meshes $\eta$ small compared with the smallest length in the statement, and $\alpha_4(r,R)$ is taken equal to one when $R\le 2r$. Quasi-multiplicativity and the value $5/4$ of the four-arm exponent \cite{SW,Nolin} give
+\begin{equation}\label{eq:arm}
+ \alpha_4(r,R)\asymp\alpha_4(r,u)\alpha_4(u,R),\qquad
+ c\,(r/R)^{3/2}\le\alpha_4(r,R)\le C\,r/R .
+\end{equation}
+A square is \emph{central} if it lies in $[1/4,3/4]^2$.
+
+\begin{lemma}\label{lem:hit}
+Let $b$ be a dyadic square of side $u$. Then $\Prob(\cS_\eta\cap b\ne\varnothing)\le C\alpha_4(u,1)$, with the reverse inequality if $b$ is central. If $a,a'$ are central cells with centres at distance $t\ge4h$, then
+\[
+ \Prob(\cS_\eta\cap a\ne\varnothing,\ \cS_\eta\cap a'\ne\varnothing)\le C\alpha_4(h,t)^2\alpha_4(t,1).
+\]
+\end{lemma}
+\begin{proof}
+The first probability is $\E\operatorname{Var}(f_\eta\mid\omega_{b^c})$, hence at most the probability that two fillings of $b$ can give different values. If $b$ is at distance $s\ge u$ from the nearest side of $Q$ and at distance $\rho\ge s$ from the nearest perpendicular side, this needs four arms from $b$ to distance $s$, three arms in a half plane from $s$ to $\rho$ and two arms in a quarter plane beyond $\rho$. If $b$ is within distance $u$ of the nearest side, the half-plane arms start at scale $u$; if it is within distance $u$ of two sides, the quarter-plane arms start at scale $u$. The last two exponents both equal $2$, by \cite{SW,Nolin} for the half plane and by \cite[\S4.3, equation~(4.14) in the arXiv numbering]{GPS}, up to $o(1)$, for the quarter plane. This exceeds $5/4$, so the product is at most $C\alpha_4(u,1)$; see also \cite[Lemma~2.2]{AG}.
+
+Let $b$ be central and $n=(u/\eta)^2$. For sites $v\ne z$ one has $\Prob(v\in\cS_\eta)=\Prob(v\in\cP_\eta)$ and $\Prob(v,z\in\cS_\eta)=\Prob(v,z\in\cP_\eta)$ \cite{GPS}. Hence $\E|\cS_\eta\cap b|\asymp n\,\alpha_4(\eta,1)$, and summing the four-arm bounds for pairs of pivotals over dyadic distances, $\E|\cS_\eta\cap b|^2\le Cn^2\alpha_4(\eta,1)\alpha_4(\eta,u)$. The second moment inequality and \eqref{eq:arm} give $\Prob(\cS_\eta\cap b\ne\varnothing)\ge c\,\alpha_4(u,1)$.
+
+For the pair let $\Delta_a g=g-\E[g\mid\omega_{a^c}]$. The Walsh characters which survive $\Delta_a\Delta_{a'}$ are those meeting both cells, so the probability in question is $\E(\Delta_a\Delta_{a'}f_\eta)^2$. Here $|\Delta_a\Delta_{a'}f_\eta|\le4$, and it vanishes unless the signs outside $a\cup a'$ allow $f_\eta$ to depend on $a$, on $a'$ and on their union. This needs four arms from $a$ to distance $t/3$, four arms from $a'$ to distance $t/3$ and, if $t$ is small, four arms from distance $2t$ about both to distance of order one.
+\end{proof}
+
+\section{Every family of cells is a pivotal pattern}
+For a nonempty family $w$ of cells let $T(w)$ be the number of dyadic squares of side at least $h$ which contain a cell of $w$.
+
+\begin{lemma}\label{lem:pattern}
+There is $C$ such that $\Prob(\pi_h\cP_\eta=w)\ge e^{-CT(w)}$ for every nonempty $w$ and all small $\eta/h$. Consequently $\nu_h(w)\ge e^{-CT(w)}$.
+\end{lemma}
+\begin{proof}
+Split $Q$, and then every square of side larger than $h$ which contains a cell of $w$, into four. The resulting quadtree has at most $1+4T(w)$ nodes. Balance it, so that leaves sharing a segment of boundary have sides within a factor two; this multiplies the number of leaves by at most a constant \cite[Theorem~14.4]{dBCKO} and does not split a square of side $h$. The cells of $w$ are among the leaves.
+
+Take a spanning tree of the graph of adjacent leaves and draw it in $Q$, joining the centre of a leaf to the midpoint of a shared segment by a straight line. Add one edge from a leaf on the left side of $Q$ to that side. The boundary of a thin neighbourhood of this drawing, with width proportional to the side of the leaf, is an arc from the left side to itself which runs through every leaf. Continue it from one end alongside itself, a little farther from the tree, until it reaches a leaf on the right side, and end it on that side. The result is a simple arc $\gamma$ from left to right which passes near the centre of every leaf. In each leaf it has a bounded number of pieces, arranged in one of finitely many ways up to scaling, at mutual distances and distances from $\partial Q$ of the order of the side of the leaf.
+
+Inside a thin tube about $\gamma$ take four disjoint corridors side by side: a closed one on the left of $\gamma$, two open ones, and a closed one on its right. Add closed corridors along the left side of $Q$, from the beginning of the first closed corridor up to the top side and from the beginning of the last one down to the bottom side. For each cell $a\in w$ choose a small square $\beta_a$ in the middle part of $a$, of side proportional to $h$ and crossed by the tube. Inside $\beta_a$ we change the pattern. The two closed corridors continue past a smaller square. The two open corridors stop before it and start again after it, and on each side of it a transverse open path joins them. In the smaller square we ask for a pivotal site $v$ of the usual four-arm type. It is open, two open arms from its neighbours reach the two transverse paths, and two closed arms reach the two closed corridors. That such a $v$ exists, with arms landing in prescribed arcs and able to be joined to the corridors, has probability bounded below uniformly in $\eta/h$, by the separation of arms and the second moment method \cite{GPS,Nolin}; the proof of the pivotal lower bound in \cite[Lemma~6.1]{AG} gives the details of such a joining.
+
+All these requirements are met with probability at least $e^{-CT(w)}$. There is a bounded number of corridor pieces in each leaf, and each asks for a crossing of bounded aspect ratio, which has probability bounded below. Pieces of one colour are joined by the Harris inequality, and the two colours use disjoint sites. On this event there are two open left to right crossings which have no common site outside $\bigcup\beta_a$, so no site outside this union is pivotal. Each $\beta_a$ contains a pivotal: if $v$ is closed, then the closed corridors and the two closed arms form a closed path from the top to the bottom of $Q$. Hence $\pi_h\cP_\eta=w$. The event that a compact set lies in the union of the closed squares $\beta_a$ and meets each of them is closed, which gives the statement for $\nu_h$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \eqref{eq:kl}]
+Since $\mu_h(\varnothing)=0$ and $\mu_h\le1$, Lemma~\ref{lem:pattern} gives $D(\mu_h\Vert\nu_h)\le\sum_w\mu_h(w)\log(1/\nu_h(w))\le C\,\E\,T(\pi_h\cS)$. By Lemma~\ref{lem:hit}, applied to the open squares in the limit,
+\[
+ \E\,T(\pi_h\cS)\le C\sum_{j=0}^{k}4^j\alpha_4(2^{-j},1)\le C'm(h),
+\]
+the sum being dominated by its last term by \eqref{eq:arm}.
+\end{proof}
+
+\section{The lower bound}
+\subsection{Rich cells}
+We recall \cite[Proposition~4.1]{AG} with distortion one. There are constants $M,L>100$ and $\theta,c_0>0$ with the following property. Let $a$ be a cell with centre $z$, let $\dist(z,\partial Q)\ge d\gg h$, and let radii $r_1,\ldots,r_K$ satisfy $r_1\ge1000Mh$, $r_{i+1}\ge100M^2Lr_i$ and $10MLr_K\le d/2$. Let $H_{\cS}$ be the number of $i$ for which no site of $\cS_\eta$ has distance from $z$ in $[r_i,Lr_i]$, and $H_{\cP}$ the number of $i$ for which no site of $\cP_\eta$ has distance from $z$ in $[4r_i,Lr_i/4]$. Then
+\begin{equation}\label{eq:rich}
+ \Prob(\cS_\eta\cap a\ne\varnothing,\ H_{\cS}<\theta K)\le C\alpha_4(h,d)e^{-c_0K},
+\end{equation}
+and $\{\cP_\eta\cap a\ne\varnothing,\ H_{\cP}\ge\theta K\}$ has probability at most $C\alpha_4(h,d)e^{-c_0K}$. The proof of the second statement gives more. The event is contained in an event $E_a$ which depends only on the signs within distance $d/2$ of $z$, namely that for some set of at least $\theta K$ indices the annuli $[4r_i,Lr_i/4]$ are crossed by six arms of mixed colours while four arms cross the complementary annuli, and $\Prob(E_a)\le C\alpha_4(h,d)e^{-c_0K}$.
+
+Let $\lambda\ge4$ be a power of two, put $R=\lambda h$, and take $r_i=1000Mh\,(100M^2L)^{i-1}$ for all $i$ with $10MLr_i\le R/16$. Their number $K$ is at least a constant multiple of $\log\lambda$ when $\lambda$ is large, so $e^{-c_0K}\le C\lambda^{-\sigma}$ for some $\sigma\in(0,1/2)$. For a family $w$ of cells, call $a\in w$ \emph{rich} if for at least $\theta K$ indices no cell of $w$ meets the annulus with radii $2r_i$ and $Lr_i/2$ about the centre of $a$. Since a cell has diameter much smaller than $r_1$,
+\[
+ a \text{ not rich in }\pi_h\cS_\eta\ \Rightarrow\ H_{\cS}<\theta K,\qquad
+ a \text{ rich in }\pi_h\cP_\eta\ \Rightarrow\ H_{\cP}\ge\theta K .
+\]
+
+The idea of this section is that a typical occupied spectral cell is rich and a typical occupied pivotal cell is not. For pivotals richness is decided by signs near the cell, so it can be counted independently in disjoint blocks.
+
+\subsection{Blocks}
+Let $b$ run over the central dyadic squares of side $R$, and let $b^\circ$ be the concentric square of side $R/2$. Put $\tau=\lceil\lambda^{2-\sigma/2}\alpha_4(h,R)\rceil$, and say that $b$ is \emph{good for $w$} if $b^\circ$ contains at least $\tau$ rich cells of $w$.
+
+\begin{lemma}\label{lem:perc}
+The events $G_b=\{\sum_{a\subset b^\circ}\ind_{E_a}\ge\tau\}$, with $d=R/8$, are independent, each has probability at most $q=C\lambda^{-\sigma/2}$, and $b$ good for $\pi_h\cP_\eta$ implies $G_b$.
+\end{lemma}
+\begin{proof}
+The signs which enter $E_a$ for $a\subset b^\circ$ lie in $b$, which gives the independence, and the last assertion was noted above. By Markov's inequality and \eqref{eq:arm}, $\Prob(G_b)\le\tau^{-1}(\lambda/2)^2C\alpha_4(h,R)\lambda^{-\sigma}\le C\lambda^{-\sigma/2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:spec}
+There are $c_1,c_2>0$ such that if $\lambda$ is large and $R$ is small, then with probability at least $c_1$ at least $c_2m(R)$ squares $b$ are good for $\pi_h\cS_\eta$.
+\end{lemma}
+\begin{proof}
+Let $Q_0=\bigcup b^\circ$, which contains a number of cells of order $h^{-2}$. Let $n_b$ be the number of cells of $\pi_h\cS_\eta$ in $b^\circ$, let $Y=\sum_bn_b$ and $V=\sum_bn_b^2$, let $Z$ be the number of cells of $\pi_h\cS_\eta$ in $Q_0$ which are not rich, and let $N$ be the number of squares $b$ which meet $\cS_\eta$. Lemma~\ref{lem:hit}, \eqref{eq:arm} and \eqref{eq:rich} with $d=1/4$ give
+\[
+\begin{gathered}
+ c\,m(h)\le\E Y\le Cm(h),\quad \E Y^2\le Cm(h)^2,\quad \E Z\le Cm(h)\lambda^{-\sigma},\\
+ \E N\le Cm(R),\quad \E V\le Cm(h)\,\lambda^2\alpha_4(h,R).
+\end{gathered}
+\]
+For $\E Y^2$ and $\E V$ one sums the pair bound of Lemma~\ref{lem:hit} over dyadic distances, up to one and up to $R$. By the second moment inequality $Y\ge\E Y/2$ with probability bounded below. Markov's inequality shows that, outside an event of much smaller probability, one also has $Z\le\E Y/4$, $N\le C_1m(R)$ and $V\le C_1m(h)\lambda^2\alpha_4(h,R)$ for a large constant $C_1$.
+
+On the resulting event there are at least $\E Y/4$ rich cells in $Q_0$. Those lying in squares which are not good number at most
+\[
+ \tau N\le C\lambda^{2-\sigma/2}\alpha_4(h,R)R^{-2}\alpha_4(R,1)\le C'\lambda^{-\sigma/2}m(h),
+\]
+which is less than $\E Y/8$. Hence $\sum n_b$ over the good squares is at least $\E Y/8$, and by the Cauchy--Schwarz inequality the number of good squares is at least
+\[
+ \frac{(\E Y/8)^2}{V}\ge\frac{c\,m(h)}{\lambda^2\alpha_4(h,R)}\ge c_2\,m(R).\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of the lower bound and of the last assertion of Theorem~\ref{th:kl}}
+Let $q$ be as in Lemma~\ref{lem:perc}, let $\lambda_2$ be a power of two between $q^{-1/2}$ and $2q^{-1/2}$, let $R_2=\lambda_2R$, and put $\tau_2=\lceil\lambda_2^{1/4}\rceil$. Say that a dyadic square $B$ of side $R_2$ is good for $w$ if at least $\tau_2$ squares $b\subset B$ are good for $w$. Choose $\lambda$ to be the least power of two exceeding $(\log(1/h))^{32/\sigma}$, so that $\tau_2\ge c(\log(1/h))^2$ and $R_2\le h(\log(1/h))^{C}$. Set
+\[
+ M_2=\frac{c_2\,m(R)}{2\lambda_2^2},\qquad
+ \mathcal A_h=\{w:\text{ at least }M_2\text{ squares of side }R_2\text{ are good for }w\}.
+\]
+Since $m(R)\ge\lambda^{-2}m(h)$, one has $M_2\ge c\,m(h)(\log(1/h))^{-C}$, and $M_2\to\infty$.
+
+\emph{The spectral law.} Let $N_2$ be the number of squares of side $R_2$ which meet $\cS_\eta$. Then $\E N_2\le Cm(R_2)$ by Lemma~\ref{lem:hit}, so $N_2\le C_2m(R_2)$ outside an event of probability at most $c_1/2$. By \eqref{eq:arm}, $m(R_2)\le C\lambda_2^{-1/2}m(R)$. Good squares $b$ which lie in squares $B$ that are not good therefore number at most $\tau_2N_2\le C\lambda_2^{-1/4}m(R)\le c_2m(R)/2$. With Lemma~\ref{lem:spec}, with probability at least $c_1/2$ at least $c_2m(R)/2$ good squares $b$ lie in good squares $B$, and each $B$ contains at most $\lambda_2^2$ of them. Hence $\mu_h(\mathcal A_h)\ge c_1/2$, after passing to the limit at fixed $h$.
+
+\emph{The pivotal law.} By Lemma~\ref{lem:perc}, $B$ can be good for $\pi_h\cP_\eta$ only on the event $G_B$ that $G_b$ occurs for at least $\tau_2$ squares $b\subset B$. These events are independent and
+\[
+ \Prob(G_B)\le\binom{\lambda_2^2}{\tau_2}q^{\tau_2}\le\Big(\frac{e\lambda_2^2q}{\tau_2}\Big)^{\tau_2}
+ \le\big(e\lambda_2^{7/4}q\big)^{\tau_2}\le e^{-\tau_2}
+\]
+for small $h$. There are at most $h^{-2}$ squares $B$. With $n=\lceil M_2\rceil$,
+\[
+ \Prob(\pi_h\cP_\eta\in\mathcal A_h)\le\binom{\lfloor h^{-2}\rfloor}{n}e^{-\tau_2n}
+ \le\exp\big(n(1+2\log(1/h)-\tau_2)\big)\le e^{-M_2}.
+\]
+Hence $\nu_h(\mathcal A_h)\le e^{-M_2}$. Finally, for any two laws and any set $\mathcal A$,
+\[
+ D(\mu\Vert\nu)\ge\mu(\mathcal A)\log\frac1{\nu(\mathcal A)}-\log2,
+\]
+so $D(\mu_h\Vert\nu_h)\ge c_1M_2/2-\log2$, which is the lower bound in \eqref{eq:kl}.\qed
+
+\section*{Open problems}
+\paragraph{The power of the logarithm.}
+Is $D(\mu_h\Vert\nu_h)$ of order exactly $m(h)$? Does $D(\mu_h\Vert\nu_h)/m(h)$ have a limit? The logarithms enter through the side of the blocks, which is taken large so that a block event for percolation is rarer than any fixed power of $h$.
+
+\paragraph{Orders above one.}
+For $s>1$ the R\'enyi divergence of order $s$ of $\mu_h$ from $\nu_h$ is finite by Lemma~\ref{lem:pattern} and at least $D(\mu_h\Vert\nu_h)$. What is its order? Lemma~\ref{lem:pattern} bounds it through an exponential moment of the number of occupied spectral cells, whose size we do not control.
+
+\paragraph{The square lattice.}
+Does $D(\mu_h\Vert\nu_h)$ grow like a power of $1/h$ for critical bond percolation on the square lattice? The estimate \eqref{eq:rich} compares the five arm exponents and the six arm exponent with the four arm exponent, and this comparison is known on the triangular lattice.
+
+\section*{Acknowledgments and funding}
+This work is part of the research program using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author's research programme has received support from the European Research Council under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), Convex Nexus Capital, the Israel Science Foundation (grant 4101/25), and Axia through the BRAG Research Partnership. Google Cloud has provided computational resources through its education credits programme (credit 530550103).
+
+\paragraph{Declaration of competing interest.}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\paragraph{Code and data availability.}
+The arguments are analytic and require no datasets or computational inputs.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The question answered here comes from \cite{AG}, and behind it from Garban, Pete and Schramm \cite{GPS}. The proof rests on their work on the Fourier spectrum, on the arm exponents of Smirnov and Werner \cite{SW}, on the arm estimates of Nolin \cite{Nolin} and on the annular gap estimate of \cite{AG}, which OpenAI Codex developed. Anthropic's Claude developed the arguments of this paper and wrote the text. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The arguments have not had independent human review.
+
+\appendix
+\section{Notation}
+\begin{center}\small
+\begin{tabular}{ll}
+$\cS_\eta,\ \cP_\eta$ & spectral sample and pivotal set at mesh $\eta$ (Section 1)\\
+$\cS,\ \cP$ & their scaling limits (Section 1)\\
+$h$, cell, $\pi_hX$ & dyadic scale, dyadic square of side $h$, cells meeting $X$ (Section 1)\\
+$\mu_h,\ \nu_h$ & laws of $\pi_h\cS$ and $\pi_h\cP$ (Section 1)\\
+$\alpha_4(r,R)$, $m(h)$ & four-arm probability, $h^{-2}\alpha_4(h,1)$ (Section 1)\\
+$T(w)$ & number of dyadic squares containing a cell of $w$ (Section 3)\\
+$\theta,\ K,\ E_a$, rich & constants and events of the annular estimate (Section 4.1)\\
+$R,\ \lambda,\ b,\ b^\circ,\ \tau$, good & first level of blocks (Section 4.2)\\
+$R_2,\ \lambda_2,\ B,\ \tau_2,\ M_2$ & second level of blocks (Section 4.3)
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{dBCKO}
+M.~de~Berg, O.~Cheong, M.~van~Kreveld and M.~Overmars,
+\emph{Computational geometry: algorithms and applications}, 3rd ed., Springer, 2008.
+\href{https://doi.org/10.1007/978-3-540-77974-2}{doi:10.1007/978-3-540-77974-2}.
+
+\bibitem{GPS}
+C.~Garban, G.~Pete and O.~Schramm,
+\emph{The Fourier spectrum of critical percolation},
+Acta Math. \textbf{205} (2010), no.~1, 19--104.
+\href{https://doi.org/10.1007/s11511-010-0051-x}{doi:10.1007/s11511-010-0051-x}, \arx{0803.3750}.
+
+\bibitem{Nolin}
+P.~Nolin,
+\emph{Near-critical percolation in two dimensions},
+Electron. J. Probab. \textbf{13} (2008), no.~55, 1562--1623.
+\href{https://doi.org/10.1214/EJP.v13-565}{doi:10.1214/EJP.v13-565}.
+
+\bibitem{AG}
+Y.~Shmalo,
+\emph{Annular gaps distinguish the spectral sample from the pivotal set},
+2026. \url{https://github.com/yspennstate/annular-gaps-spectral-pivotal}.
+
+\bibitem{SW}
+S.~Smirnov and W.~Werner,
+\emph{Critical exponents for two-dimensional percolation},
+Math. Res. Lett. \textbf{8} (2001), no.~5--6, 729--744.
+\href{https://arxiv.org/abs/math/0109120}{arXiv:math/0109120}.
+
+\bibitem{YS}
+Y.~Shmalo,
+\emph{Entropy and singularity of spectral and pivotal sets in planar percolation},
+2026. \arx{2609.15388}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+\end{document}
